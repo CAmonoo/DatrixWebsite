@@ -80,7 +80,7 @@ export const PRODUCTS: Record<string, Product> = {
     label: "Customized Software",
     className: "contract",
     title: "Customized Software",
-    desc: "Datrix builds bespoke software shaped around the way you work — web, mobile and integrations that belong entirely to you.",
+    desc: "Datrix develops bespoke software tailored to your business needs, from web and mobile applications to seamless integrations, giving you solutions that are entirely your own.",
     packImg: "/assets/img/pack-contract.svg",
   },
   crm: {

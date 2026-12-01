@@ -148,9 +148,9 @@ const SERVICE_OFFERINGS = [
     note: "Technology guidance to align your systems with business goals.",
   },
   {
-    title: "Android Development",
-    imageSrc: "/assets/img/services/imageSrc/android-development.png",
-    note: "Android apps built around the needs of your users.",
+    title: "Artificial Intelligence (AI) Development",
+    imageSrc: "/assets/img/services/imageSrc/ai-development.png",
+    note: "Intelligent solutions powered by machine learning and data analytics.",
   },
   {
     title: "Application Development",
@@ -172,6 +172,7 @@ const SERVICE_OFFERINGS = [
     imageSrc: "/assets/img/services/imageSrc/information-management.png",
     note: "Organize business information for clearer decisions.",
   },
+
   {
     title: "Mobile Application Development",
     imageSrc: "/assets/img/services/imageSrc/mobile-application-develpoment.png",
@@ -202,19 +203,55 @@ function ProductFeatureScroller({
   activeSlide,
   slideDirection,
   onSlideChange,
+  onPreviewChange,
 }: {
   tab: ProductTab;
   navigate: (to: string) => void;
   activeSlide: number;
   slideDirection: "up" | "down";
   onSlideChange: (slide: number) => void;
+  onPreviewChange: (open: boolean) => void;
 }) {
   const slideCount = tab.features.length + 1;
   const activeFeature = activeSlide > 0 ? tab.features[activeSlide - 1] : null;
   const isOverview = activeFeature === null;
+  const [previewImage, setPreviewImage] = useState<{
+    src: string;
+    title: string;
+  } | null>(null);
+  const imageTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!previewImage) return;
+
+    onPreviewChange(true);
+    const previousOverflow = document.body.style.overflow;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPreviewImage(null);
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      onPreviewChange(false);
+      imageTriggerRef.current?.focus();
+    };
+  }, [previewImage, onPreviewChange]);
 
   const renderImage = (image: string, title: string) => (
-    <img src={image} alt={title} />
+    <button
+      ref={imageTriggerRef}
+      type="button"
+      className="home-product-image-trigger"
+      aria-label={`Enlarge ${title} image`}
+      aria-haspopup="dialog"
+      onClick={() => setPreviewImage({ src: image, title })}
+    >
+      <img src={image} alt={title} />
+    </button>
   );
 
   const renderImagePlaceholder = (index: number) => (
@@ -282,15 +319,6 @@ function ProductFeatureScroller({
             role="group"
             aria-label={`${tab.title} slides`}
           >
-            <button
-              type="button"
-              className="home-product-feature-arrow"
-              aria-label="Previous slide"
-              disabled={activeSlide === 0}
-              onClick={() => onSlideChange(activeSlide - 1)}
-            >
-              ←
-            </button>
             <div className="home-product-feature-pagination">
               {Array.from({ length: slideCount }, (_, index) => (
                 <button
@@ -308,18 +336,31 @@ function ProductFeatureScroller({
                 </button>
               ))}
             </div>
-            <button
-              type="button"
-              className="home-product-feature-arrow"
-              aria-label="Next slide"
-              disabled={activeSlide === slideCount - 1}
-              onClick={() => onSlideChange(activeSlide + 1)}
-            >
-              →
-            </button>
           </div>
         </div>
       </article>
+      {previewImage && (
+        <div
+          className="home-product-image-preview"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${previewImage.title} image preview`}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setPreviewImage(null);
+          }}
+        >
+          <button
+            type="button"
+            className="home-product-image-preview-close"
+            aria-label="Close image preview"
+            autoFocus
+            onClick={() => setPreviewImage(null)}
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+          <img src={previewImage.src} alt={previewImage.title} />
+        </div>
+      )}
     </div>
   );
 }
@@ -332,6 +373,7 @@ export default function HomePage({
   const [activeTab, setActiveTab] = useState("financials");
   const [activeSlide, setActiveSlide] = useState(0);
   const [slideDirection, setSlideDirection] = useState<"up" | "down">("up");
+  const [isProductPreviewOpen, setIsProductPreviewOpen] = useState(false);
   const activeSlideRef = useRef(0);
   const restartProductAutoplayRef = useRef<() => void>(() => {});
   const productsSectionRef = useRef<HTMLElement | null>(null);
@@ -350,7 +392,12 @@ export default function HomePage({
       if (timer !== undefined) window.clearTimeout(timer);
       timer = undefined;
 
-      if (!isVisible || document.hidden || reducedMotion.matches) {
+      if (
+        !isVisible ||
+        document.hidden ||
+        reducedMotion.matches ||
+        isProductPreviewOpen
+      ) {
         return;
       }
 
@@ -389,7 +436,7 @@ export default function HomePage({
       reducedMotion.removeEventListener("change", onMotionPreferenceChange);
       section.removeEventListener("focusin", onFocusIn);
     };
-  }, [productSlideCount]);
+  }, [productSlideCount, isProductPreviewOpen]);
 
   const changeActiveTab = (tabId: string) => {
     if (tabId === activeTab) return;
@@ -466,7 +513,7 @@ export default function HomePage({
         <div className="container-fluid">
           <div className="row align-items-center">
             <div className="col">
-              <h3 className="text-center">Partnered by</h3>
+              <h3 className="text-center">Our Partners and Clients</h3>
               <ClientsSlider logos={HOME_CLIENTS} />
             </div>
           </div>
@@ -483,7 +530,7 @@ export default function HomePage({
             <h2 id="home-service-offerings-title">Our Services</h2>
           </div>
           <ul className="home-service-offerings-grid">
-            {SERVICE_OFFERINGS.map((service, index) => (
+            {SERVICE_OFFERINGS.map((service) => (
               <li className="home-service-offering" key={service.title}>
                 <div className="home-service-offering-image">
                   {service.imageSrc ? (
@@ -498,9 +545,6 @@ export default function HomePage({
                   )}
                 </div>
                 <div className="home-service-offering-copy">
-                  <span className="home-service-offering-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <h3>{service.title}</h3>
                   <p>{service.note}</p>
                 </div>
@@ -512,7 +556,9 @@ export default function HomePage({
 
       <section
         ref={productsSectionRef}
-        className="home-services home-products-section bgGray sectionPadding"
+        className={`home-services home-products-section bgGray sectionPadding${
+          isProductPreviewOpen ? " home-product-preview-open" : ""
+        }`}
         id="services"
       >
         <div className="home-products-stage">
@@ -542,9 +588,6 @@ export default function HomePage({
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span>{tab.label}</span>
-                      <span className="home-product-tab-arrow" aria-hidden="true">
-                        ↗
-                      </span>
                     </a>
                   </li>
                 ))}
@@ -569,6 +612,7 @@ export default function HomePage({
                       activeSlide={activeSlide}
                       slideDirection={slideDirection}
                       onSlideChange={changeProductSlide}
+                      onPreviewChange={setIsProductPreviewOpen}
                     />
                   </div>
                 ))}

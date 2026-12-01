@@ -76,9 +76,9 @@ export default function Footer({ navigate }: { navigate: (to: string) => void })
 
           <section className="datrix-footer-location" aria-labelledby="footer-location-title">
             <h2 id="footer-location-title">Locate Us</h2>
-            <p>Head Office: 6 ARS Avenue, Ogbojo</p>
-            East-Legon, Accra
-            Ghana
+            <p>No 6 ARS Avenue, </p>
+            <p>East-Legon, Ogbojo</p>
+            <p>Accra, Ghana</p>
           </section>
 
           <section className="datrix-footer-contact" aria-labelledby="footer-contact-title">

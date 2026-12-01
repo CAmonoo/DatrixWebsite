@@ -12,7 +12,7 @@ import "../styles/WorkPhelo-vibe.css";
 export const metadata: Metadata = {
   title: "Datrix Tech Solutions | WorkPhelo Business Management Software",
   description:
-    "WorkPhelo by Datrix Tech Solutions unites every tool your business needs in one smart suite — AccountingPhelo online accounting, HRPhelo HRMS, Customized Software and MarketingPhelo CRM.",
+    "WorkPhelo by Datrix Tech Solutions brings together the essential tools your business needs in one intelligent suite, including AccountingPhelo for online accounting, HRPhelo for HR management, customized software solutions, and MarketingPhelo for customer relationship management (CRM).",
   robots: "index, follow",
   icons: {
     icon: "/assets/img/datrix-mark.png",

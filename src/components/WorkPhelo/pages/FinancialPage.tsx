@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import SlickSlider from "./../SlickSlider";
 import ParticleField from "./../ParticleField";
 import { ClientsSlider } from "./../TestimonialSliders";
-import { HOME_CLIENTS } from "./../data";
+import { HOME_CLIENTS, PAYROLL_CLIENTS } from "./../data";
 
 const CHECKLIST = [
   "Rich, flexible features that follow every fund moving in or out of your company within a secure, accurate environment.",
@@ -32,12 +32,11 @@ const FEATURE_SLIDES = [
     title: "Inventory",
     blocks: [
       {
-        p: "With AccountingPhelo’s advanced procurement, fulfillment and inventory management, you can record, analyse and report on stock — keeping your stock position and cost firmly under control.",
+        p: "Manage procurement, fulfillment, and inventory with AccountingPhelo. Track stock levels, analyze inventory, and control stock costs with ease.",
       },
       {
         h: "Advanced & Always Live!",
-        p: "AccountingPhelo’s advanced procurement, fulfillment and inventory tooling lets you record, analyse and report on your stock, keeping positions and costs in check — with complete visibility of every item in real time.",
-      },
+        p: "Manage procurement, fulfillment, and inventory with AccountingPhelo. Track stock levels, analyze inventory, and monitor every item in real time while keeping costs under control."      },
     ],
   },
   {
@@ -53,7 +52,7 @@ const FEATURE_SLIDES = [
       },
       {
         h: "Measure, Report & Visualise",
-        p: "Operational and financial data is tracked against each business driver, giving you stronger reporting power and a full picture of your organization. Build any report, dashboard or visualization you need — with precisely the metrics that matter.",
+        p: "Track operational and financial performance with detailed insights into your business. Create custom reports, dashboards, and visualizations using the metrics that matter most.",
       },
     ],
   },
@@ -62,15 +61,15 @@ const FEATURE_SLIDES = [
     title: "Business Intelligence & Productivity",
     blocks: [
       {
-        p: "AccountingPhelo ships with a wealth of productivity tools that help you run the business sharper — and lift profitability.",
+        p: "AccountingPhelo offers powerful productivity tools to streamline operations and improve business profitability.",
       },
       {
         h: "Powerful, Personalised Dashboards",
-        p: "AccountingPhelo’s business intelligence gives you live sight of the whole business — bank balances, sales, upcoming bills, profitability and KPIs.",
+        p: "Get real-time business insights with AccountingPhelo. Monitor bank balances, sales, upcoming bills, profitability, and key performance indicators from one platform.",
       },
       {
         h: "Insights That Add Value",
-        p: "Gain genuine value-added insight with instant visibility that surfaces issues, trends and opportunities — then drill straight to the underlying transaction and act.",
+        p: "Gain instant insights into business trends, issues, and opportunities. Explore transaction details and make informed decisions with confidence.",
       },
     ],
   },
@@ -85,7 +84,7 @@ const REPORTS = [
   {
     img: "features-multi-curr.svg",
     title: "Multi Currency",
-    text: "Effortless multi-currency accounting — invoice, reconcile and get paid in whatever currency you choose.",
+    text: "Manage multiple currencies with ease. Invoice, reconcile, and receive payments in your preferred currency.",
   },
   {
     img: "features-approval-work.svg",
@@ -95,7 +94,7 @@ const REPORTS = [
   {
     img: "features-multi-comp.svg",
     title: "Multi Companies / Group Consolidation",
-    text: "Managing finances across several entities is simple with AccountingPhelo — whatever the shape of your structure, local or worldwide.",
+    text: "Simplify financial management across multiple entities, whether your business operates locally or globally, with AccountingPhelo.",
   },
   {
     img: "features-profit-cntr.svg",
@@ -115,7 +114,7 @@ const REPORTS = [
   {
     img: "features-depreciation.svg",
     title: "Fixed Assets",
-    text: "Track every depreciating business asset in AccountingPhelo — and claim the depreciation expense as a tax benefit.",
+    text: "Manage your business assets with AccountingPhelo, track depreciation, and monitor related expenses for better financial control.",
   },
 ];
 
@@ -128,13 +127,15 @@ const TABLE_ROWS = [
   "Analytics / BI Reports",
   "Identical Features on Desktop & Web",
   "Handles Huge Data Volumes & Hundreds of Users at Speed",
+  "Seamless Multi-Company / Group Consolidation",
+  "Reconcile Bank Accounts in a Few Clicks",
 ];
 
 const COMPARE: { name: string; ticks: boolean[] }[] = [
-  { name: "AccountingPhelo", ticks: [true, true, true, true, true, true, true, true] },
-  { name: "Tally", ticks: [true, true, false, false, true, false, true, true] },
-  { name: "Troyee", ticks: [true, false, false, false, true, false, true, true] },
-  { name: "Quickbooks", ticks: [true, false, true, true, false, false, true, true] },
+  { name: "AccountingPhelo", ticks: [true, true, true, true, true, true, true, true, true, true] },
+  { name: "Tally", ticks: [true, true, false, false, true, false, true, true, false, false] },
+  { name: "Troyee", ticks: [true, false, false, false, true, false, true, true, false, false] },
+  { name: "Quickbooks", ticks: [true, false, true, true, false, false, true, true, false, false] },
 ];
 
 const INDUSTRIES = [
@@ -255,7 +256,7 @@ export default function FinancialPage({
           <div className="WorkPhelo-intro">
             <span className="vibe-kicker">Datrix Tech Solutions</span>
             <h1>
-              AccountingPhelo — online accounting
+              AccountingPhelo – Simplified online accounting.
               <br />
               built for your business.
             </h1>
@@ -282,22 +283,13 @@ export default function FinancialPage({
           <div className="row mb-5">
             <div className="col-sm-12 col-md-12">
               <h2 className="text-center">Why AccountingPhelo?</h2>
-              <p>
-                Run every finance process automatically with AccountingPhelo.
-                Its broad, flexible financial management toolkit lets you
-                follow the money moving in and out of your company inside a
-                secure, accurate environment. Sophisticated functionality
-                smooths each transaction and puts all your financial data
-                within instant reach, from high-level summaries down to
-                individual transactions. Monitor every accounting entry
-                through AccountingPhelo’s general ledger and produce
-                statements, budgets and advanced financial reports without
-                effort. Thanks to deeply customizable fields, intuitive menus
-                and grids with advanced search built in, AccountingPhelo
-                makes complex finance work manageable for anyone who can use
-                a computer. Meaningful data delivered at the click of a
-                button — a sure-fire way to hand your business a major
-                strategic edge over the competition.
+              <p className="text-justify">
+                Run every finance process automatically with AccountingPhelo. 
+                Its broad and flexible financial management toolkit lets you track money moving in and out of your company in a secure and accurate environment. 
+                Advanced features simplify transactions and give you instant access to all your financial data, from high-level summaries to individual transactions. 
+                Monitor every accounting entry through AccountingPhelo’s general ledger and easily generate statements, budgets, and advanced financial reports. 
+                With customizable fields, intuitive menus, and grids with built-in advanced search, AccountingPhelo makes complex financial tasks manageable for anyone who can use a computer. 
+                Access meaningful insights with just one click and give your business a strategic edge over the competition.
               </p>
             </div>
           </div>
@@ -319,9 +311,7 @@ export default function FinancialPage({
                 <li>
                   <span className="color fa-check-circle"></span>
                   <p style={{ display: "inline" }}>
-                    Meaningful data delivered at the click of a button — a
-                    sure-fire way to hand your business a major strategic
-                    edge over the competition.
+                    Access meaningful business insights with just one click, giving you the clarity and strategic advantage to stay ahead of the competition.
                   </p>
                 </li>
               </ul>
@@ -337,17 +327,17 @@ export default function FinancialPage({
           <h2 className="text-center">
             More than 150+ reports, extensively customisable
           </h2>
-          <div className="row mb-5 mt5">
+          <div className="financial-report-grid mb-5 mt5">
             {REPORTS.map((r) => (
-              <div className="col-md-3" key={r.title}>
+              <article className="financial-report-card" key={r.title}>
                 <img
                   src={`/assets/img/page-financials/${r.img}`}
                   alt={r.title}
                   className="mb-4"
                 />
                 <h3 className="mainHeading3">{r.title}</h3>
-                <p className="">{r.text}</p>
-              </div>
+                <p>{r.text}</p>
+              </article>
             ))}
           </div>
         </div>
@@ -358,31 +348,40 @@ export default function FinancialPage({
           <div className="row">
             <div className="col">
               <div className="position-relative financial-table">
-                <div className="d-inline-flex position-absolute">
-                  <ul className="text-left" style={{ width: "auto" }}>
-                    <li style={{ backgroundColor: "transparent" }} className="mt-3 p-3"></li>
-                    {TABLE_ROWS.map((row) => (
-                      <li className="mt-1 p-2" key={row}>
-                        {row}
-                      </li>
-                    ))}
-                  </ul>
-                  {COMPARE.map((col) => (
-                    <ul className="text-center" key={col.name}>
-                      <li
-                        className={`p-2 colorWhite${col.name === "AccountingPhelo" ? " active" : ""}`}
-                        style={col.name === "AccountingPhelo" ? { height: 77 } : undefined}
-                      >
-                        {col.name}
-                      </li>
-                      {col.ticks.map((tick, i) => (
-                        <li className="p-2" key={i}>
-                          <img src={`/assets/img/${tick ? "tick" : "cross"}.svg`} alt={tick ? "Yes" : "No"} />
-                        </li>
+                <table className="financial-comparison-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Feature</th>
+                      {COMPARE.map((col) => (
+                        <th
+                          className={col.name === "AccountingPhelo" ? "active" : ""}
+                          scope="col"
+                          key={col.name}
+                        >
+                          {col.name}
+                        </th>
                       ))}
-                    </ul>
-                  ))}
-                </div>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {TABLE_ROWS.map((row, rowIndex) => (
+                      <tr key={row}>
+                        <th scope="row">{row}</th>
+                        {COMPARE.map((col) => {
+                          const tick = col.ticks[rowIndex];
+                          return (
+                            <td key={col.name}>
+                              <img
+                                src={`/assets/img/${tick ? "tick" : "cross"}.svg`}
+                                alt={tick ? "Yes" : "No"}
+                              />
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>
@@ -428,7 +427,7 @@ export default function FinancialPage({
         <div className="container-fluid">
           <div className="row align-items-center">
             <div className="col">
-              <ClientsSlider logos={HOME_CLIENTS} />
+              <ClientsSlider logos={PAYROLL_CLIENTS} />
             </div>
           </div>
         </div>

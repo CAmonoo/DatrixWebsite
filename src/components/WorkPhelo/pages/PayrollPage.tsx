@@ -45,11 +45,12 @@ const HR_MODULES = [
   ["human-hiring.svg", "Hiring or Recruitment Management"],
   ["human-employement-history.svg", "Employment History"],
   ["module-overtime.svg", "Smart Scheduling"],
+  ["module-gl-interface.svg", "Project Management"],
   ["human-property-management.svg", "Asset Management"],
   ["module-security-management.svg", "Security management & Audit trail"],
-  //["human-disciplinary.svg", "Disciplinary/ Grievance"],
   ["human-performance.svg", "Performance & Appraisal Management"],
   ["human-document-management.svg", "Document Management"],
+  ["timesheet-management.png", "Timesheet Management"],
 ];
 
 const PAYROLL_MODULES = [
@@ -59,7 +60,6 @@ const PAYROLL_MODULES = [
   ["module-single-group-payroll-processing.svg", "Group Payroll Processing"],
   ["module-emailing-payslip.svg", "Payslips Availiability"],
   ["module-standard-reports.svg", "Standard/Custom Reports"],
-  ["module-gl-interface.svg", "GL Interface/Project Management"],
   ["module-workflow.svg", "Workflow"],
 ];
 
@@ -197,18 +197,14 @@ export default function PayrollPage({
             <div className="col-sm-12 col-md-12">
               <h2 className="text-center">Why HRPhelo?</h2>
               <p style={{ textAlign: "justify" }}>
-                Give your organization a fresh step toward success — trim
-                costs and make strategic, people-centred decisions with
-                HRPhelo, an efficient, flexible and innovative system built
-                for small, medium and large organizations alike. Installation
-                is simple, third-party integration is seamless, training
-                takes hardly any time and workloads shrink noticeably.
-                Recruitment, onboarding, transactions and history all live
-                efficiently in one place within this pan-geographic solution.
-                Timely notifications, assessment and
-                appraisal features, memos and payslips are all at hand — and
-                employees join HR processes transparently through HRPhelo’s
-                highly approachable software.
+                Take a fresh step toward organizational success with HRPhelo. 
+                Reduce costs and make smarter, people-centred decisions with an efficient, 
+                flexible, and innovative HR solution designed for small, medium, and large organizations. 
+                With simple setup, seamless third-party integrations, and minimal training requirements, 
+                HRPhelo helps reduce workloads and streamline daily operations. 
+                Manage recruitment, onboarding, employee transactions, and records from one centralized platform. 
+                Access timely notifications, performance assessments, appraisals, memos, and payslips, 
+                while giving employees a simple and transparent way to participate in HR processes.
               </p>
             </div>
           </div>

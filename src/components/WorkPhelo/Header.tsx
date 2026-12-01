@@ -204,8 +204,7 @@ export default function Header({ route, onRequestDemo, navigate }: HeaderProps) 
                     <a className="financial" href="#/financial" onClick={go("/financial")}>
                       <span>AccountingPhelo</span>
                       <p className="financial">
-                        Financials — AccountingPhelo puts your entire business
-                        accounting online.
+                        AccountingPhelo: Manage your entire business accounting online with ease.
                       </p>
                     </a>
                   </li>
@@ -213,8 +212,7 @@ export default function Header({ route, onRequestDemo, navigate }: HeaderProps) 
                     <a className="payroll" href="#/payroll" onClick={go("/payroll")}>
                       <span>HRPhelo</span>
                       <p className="payroll">
-                        HRMS — HRPhelo streamlines Payroll and HR management for
-                        organizations of any size.
+                        HRPhelo: Simplify payroll and HR management for any organization.
                       </p>
                     </a>
                   </li>
@@ -226,9 +224,7 @@ export default function Header({ route, onRequestDemo, navigate }: HeaderProps) 
                     <a className="contract" href="#/contract" onClick={go("/contract")}>
                       <span>Customized Software</span>
                       <p className="contract">
-                        Datrix builds bespoke software shaped around the way you
-                        work — web, mobile and integrations that belong entirely
-                        to you.
+                        Custom Software:  Web, mobile, and softwares built around your business.
                       </p>
                     </a>
                   </li>
@@ -236,8 +232,7 @@ export default function Header({ route, onRequestDemo, navigate }: HeaderProps) 
                     <a className="crm" href="#/crm" onClick={go("/crm")}>
                       <span>MarketingPhelo</span>
                       <p className="crm">
-                        CRM — MarketingPhelo keeps your pipeline organised,
-                        activities visible and deals moving to a close.
+                        MarketingPhelo: Organize your sales pipeline, track activities, and close deals faster.
                       </p>
                     </a>
                   </li>

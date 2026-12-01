@@ -448,7 +448,7 @@
  .clients-list{text-align:center; padding: 30px; margin:0 auto; }
  .clients-list li{text-align: center; margin: 0 10px; display: inline-block;}
  .clients-list a{outline: none;pointer-events: none;}
- .clients-list img{height: 70px; -webkit-filter: grayscale(100%); /* Safari 6.0 - 9.0 */ filter: grayscale(100%); opacity: 0.3;margin: 0 auto; }
+ .clients-list img{height: 70px; -webkit-filter: grayscale(0%); /* Safari 6.0 - 9.0 */ filter: grayscale(0%); opacity: 0.3;margin: 0 auto; }
  .clients-list a:hover img{-webkit-filter: grayscale(0%); /* Safari 6.0 - 9.0 */ filter: grayscale(0%); opacity: 1; }
 
  .desktop-img{display: block;}
