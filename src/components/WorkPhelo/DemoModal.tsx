@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import ParticleField from "./ParticleField";
 
 interface DemoModalProps {
   open: boolean;
@@ -96,6 +97,7 @@ export default function DemoModal({
         aria-hidden={!open}
         style={{ display: open ? "block" : "none" }}
       >
+      {open ? <ParticleField interactive /> : null}
       <div className="modal-dialog" role="document">
         <div className="modal-content">
           <div className="modal-header">

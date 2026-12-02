@@ -109,7 +109,7 @@ const SERVICE_TABS = [
   },
   {
     id: "contract",
-    label: "Customized Software",
+    label: "Custom Software",
     img: "/assets/img/customized.png",
     overviewImg: "/assets/img/page-contract/custom-flow.png",
     title: "Customized Software",

@@ -271,16 +271,16 @@
     content: '';
     width: 70px;
     height: 90px;
-    background: #ffffff url(../img/pack-payroll.svg) center center no-repeat;
+    background: #ffffff url(../img/pack-payroll.png) center center no-repeat;
     float: left;
     background-size: contain !important;
     margin-right: 10px;
     margin-bottom: 5px;
 }
-.productMenu p.financial:before{background: #ffffff url(../img/pack-payroll.svg) center center no-repeat;}
-.productMenu p.contract:before{background: #ffffff url(../img/pack-contract.svg) center center no-repeat;}
-.productMenu p.payroll:before{background: #ffffff url(../img/pack-payroll.svg) center center no-repeat;}
-.productMenu p.crm:before{background: #ffffff url(../img/pack-crm.svg) center center no-repeat;}
+.productMenu p.financial:before{background: #ffffff url(../img/pack-payroll.png) center center no-repeat;}
+.productMenu p.contract:before{background: #ffffff url(../img/pack-contract.png) center center no-repeat;}
+.productMenu p.payroll:before{background: #ffffff url(../img/pack-payroll.png) center center no-repeat;}
+.productMenu p.crm:before{background: #ffffff url(../img/pack-crm.png) center center no-repeat;}
 
 .productMenu .financial a{border-left: solid 3px #00A8B4;}
 .productMenu .contract a{border-left: solid 3px #EE4023;}

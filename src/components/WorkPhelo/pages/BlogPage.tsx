@@ -251,7 +251,7 @@ export default function BlogPage({
               <p>{featured.excerpt}</p>
               <div className="dt-blog-meta">Datrix Insights</div>
               <span className="dt-blog-read-link">
-                Read the article <b aria-hidden="true">↗</b>
+                Read the article <b aria-hidden="true"></b>
               </span>
             </div>
           </a>
@@ -320,10 +320,9 @@ export default function BlogPage({
                   <img src={post.featuredImage} alt="" />
                 ) : (
                   <span>
-                    {isLive(post) ? "DAT RIX INSIGHT" : post.artLabel}
+                    {isLive(post) ? "DATRIX INSIGHT" : post.artLabel}
                   </span>
                 )}
-                <b>↗</b>
               </div>
 
               <div className="dt-blog-card-content">

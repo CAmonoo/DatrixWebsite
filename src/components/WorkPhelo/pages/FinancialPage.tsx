@@ -256,7 +256,7 @@ export default function FinancialPage({
           <div className="WorkPhelo-intro">
             <span className="vibe-kicker">Datrix Tech Solutions</span>
             <h1>
-              AccountingPhelo – Simplified online accounting.
+              AccountingPhelo – Simplified online accounting
               <br />
               built for your business.
             </h1>

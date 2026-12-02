@@ -4,19 +4,19 @@
    charcoal bands, ghost pills, tracked uppercase nav and quiet
    section dividers. Loaded LAST: overrides apple/motion/fix/base.
    ------------------------------------------------------------
-   Palette: orange #f7941d · amber #ffb43a · navy #20336A
+   Palette: orange #f7941d · amber #ffb43a · navy #21346b
             blue #1b75bb · sky #2d9cdb · charcoal #1d1d1d/#212121
    Includes: hero mark + arrow, service pill tabs, reach band,
    Apple contact page, preloader, custom cursor.
    ============================================================ */
 
-:root{--vb-orange:#f7941d;--vb-amber:#ffb43a;--vb-navy:#20336A;--vb-blue:#1b75bb;--vb-sky:#2d9cdb;--vb-charcoal:#1d1d1d;--vb-charcoal-2:#212121;--vb-line-dark:#ffffff24;--vb-text-dark:#b9b9be}
+:root{--vb-orange:#f7941d;--vb-amber:#ffb43a;--vb-navy:#21346b;--vb-blue:#1b75bb;--vb-sky:#2d9cdb;--vb-contact-gradient:linear-gradient(112deg,#141f42 0%,#21346b 46%,#1b75bb 100%);--vb-charcoal:#1d1d1d;--vb-charcoal-2:#212121;--vb-line-dark:#ffffff24;--vb-text-dark:#b9b9be}
 .vibe-hero{isolation:isolate;align-items:center;min-height:100vh;padding:132px 0 72px;display:flex;position:relative;overflow:hidden}
 @supports (min-height:100svh){.vibe-hero{min-height:100svh}
 }
 .vibe-hero:before{content:"";z-index:0;pointer-events:none;background:radial-gradient(1100px 480px at 50% -6%,#ffffff21,#0000 62%);position:absolute;inset:0}
 .vibe-hero--orange{background:linear-gradient(112deg,#ee8312 0%,#f7941d 40%,#ffa62b 74%,#ffb944 100%)}
-.vibe-hero--navy{background:linear-gradient(112deg,#01071a 100%,#FFFFFF 50%)}
+.vibe-hero--navy{background:linear-gradient(112deg,#17234d 0%,var(--vb-navy) 55%,var(--vb-blue) 100%)}
 .vibe-hero--charcoal{background:linear-gradient(158deg,#262626 0%,#1d1d1d 58%,#242424 100%)}
 .vibe-particles{z-index:0;pointer-events:none;position:absolute;inset:0}
 .vibe-hero-inner{z-index:1;width:100%;position:relative}
@@ -26,7 +26,7 @@
 .vibe-hero .WorkPhelo-intro .paragraph2{color:#ffffffe0;max-width:41em;margin:0 auto;font-size:clamp(17px,1.55vw,21px);font-weight:300;line-height:1.65}
 .vibe-hero .WorkPhelo-intro h1+.paragraph2{margin-top:20px}
 .vibe-divider{background:#ffffff8c;border-radius:1px;width:62px;height:1px;margin:28px auto 24px;display:block}
-.vibe-kicker{color:#ffffffd9;letter-spacing:3.2px;text-transform:uppercase;margin-bottom:18px;font-size:12px;font-weight:600;display:block}
+.vibe-kicker{color:#ffffffd9;letter-spacing:3.2px;text-transform:uppercase;margin-bottom:18px;font-size:12px;font-weight:600;display:inline-block}
 .vibe-hero .WorkPhelo-intro h1{animation:dm-rise-in .5s var(--ease-soft)80ms both}
 .vibe-hero .WorkPhelo-intro .paragraph2{animation:dm-rise-in .5s var(--ease-soft).18s both}
 .vibe-hero .WorkPhelo-intro .request-btn{animation:dm-rise-in .5s var(--ease-soft).3s both}
@@ -184,7 +184,10 @@ h2.text-center:after{content:"";opacity:.3;background:currentColor;width:62px;he
 .contactApple .ca-mail{text-align:center;color:#86868b;animation:dm-rise-in .5s var(--ease-soft).3s both;margin:34px auto 0;font-size:15px}
 .contactApple .ca-mail a{color:#1b75bb;border-bottom:1px solid #1b75bb59;padding-bottom:1px;text-decoration:none;transition:color .2s,border-color .2s}
 .contactApple .ca-mail a:hover{color:#21346b;border-bottom-color:#21346b}
-.contactApple.contact-vibe-background{background:linear-gradient(112deg,#141f42 0%,#21346b 46%,#1b75bb 100%)!important}
+.contactApple.contact-vibe-background{background:var(--vb-contact-gradient)!important}
+.modal#request-demo-form{background:var(--vb-contact-gradient)!important}
+.modal#request-demo-form.show{display:flex!important;align-items:center;justify-content:center;overflow-y:auto;padding:16px 0}
+.modal#request-demo-form .modal-dialog{position:relative;z-index:1;width:640px;max-width:calc(100vw - 30px);margin:auto}
 .contactApple.contact-vibe-background>.container{z-index:1;position:relative}
 .contactApple.contact-vibe-background .contact-form-container{isolation:isolate;overflow:hidden;position:relative;background:linear-gradient(145deg,#fff 0%,#f7fbff 100%)!important;border:1px solid #c9dcf1;border-radius:24px!important;padding:46px 48px!important;box-shadow:0 24px 70px #080f2780,0 0 34px #5ecbff1a!important}
 .contactApple.contact-vibe-background .contact-form-container:before{content:"";height:2px;position:absolute;top:0;left:48px;right:48px;background:linear-gradient(90deg,transparent,#2d9cdb,#68d9f5,#2d9cdb,transparent);pointer-events:none}

@@ -65,7 +65,7 @@ export const PRODUCTS: Record<string, Product> = {
     className: "financial",
     title: "AccountingPhelo",
     desc: "AccountingPhelo brings your business accounting online, simply and securely.",
-    packImg: "/assets/img/pack-financial.svg",
+    packImg: "/assets/img/pack-financial.png",
   },
   payroll: {
     slug: "/payroll",
@@ -73,7 +73,7 @@ export const PRODUCTS: Record<string, Product> = {
     className: "payroll",
     title: "HRPhelo",
     desc: "HRPhelo takes the hassle out of Payroll and HR management for organizations of every size.",
-    packImg: "/assets/img/pack-payroll.svg",
+    packImg: "/assets/img/pack-payroll.png",
   },
   contract: {
     slug: "/contract",
@@ -81,7 +81,7 @@ export const PRODUCTS: Record<string, Product> = {
     className: "contract",
     title: "Customized Software",
     desc: "Datrix develops bespoke software tailored to your business needs, from web and mobile applications to seamless integrations, giving you solutions that are entirely your own.",
-    packImg: "/assets/img/pack-contract.svg",
+    packImg: "/assets/img/pack-contract.png",
   },
   crm: {
     slug: "/crm",
@@ -89,31 +89,31 @@ export const PRODUCTS: Record<string, Product> = {
     className: "crm",
     title: "MarketingPhelo",
     desc: "MarketingPhelo keeps your sales pipeline organised, your team’s activities visible and your win rate climbing.",
-    packImg: "/assets/img/pack-crm.svg",
+    packImg: "/assets/img/pack-crm.png",
   },
 };
 
 /** Cross-sell card sets shown on each product page */
 export const OTHER_PRODUCTS: Record<string, Product[]> = {
   financial: [
-    { ...PRODUCTS.payroll, title: "HRPhelo", packImg: "/assets/img/pack-payroll.svg", desc: "See how HRPhelo supports organisations across a wide range of industries." },
-    { ...PRODUCTS.contract, title: "Customized Software", packImg: "/assets/img/pack-contract.svg", desc: "See how Datrix Customized Software supports organisations across a wide range of industries." },
-    { ...PRODUCTS.crm, title: "MarketingPhelo", packImg: "/assets/img/pack-crm.svg", desc: "See how MarketingPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.payroll, title: "HRPhelo", packImg: "/assets/img/pack-payroll.png", desc: "See how HRPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.contract, title: "Customized Software", packImg: "/assets/img/pack-contract.png", desc: "See how Datrix Customized Software supports organisations across a wide range of industries." },
+    { ...PRODUCTS.crm, title: "MarketingPhelo", packImg: "/assets/img/pack-crm.png", desc: "See how MarketingPhelo supports organisations across a wide range of industries." },
   ],
   payroll: [
-    { ...PRODUCTS.financial, title: "AccountingPhelo", packImg: "/assets/img/pack-financial.svg", desc: "See how AccountingPhelo supports organisations across a wide range of industries." },
-    { ...PRODUCTS.contract, title: "Customized Software", packImg: "/assets/img/pack-contract.svg", desc: "See how Datrix Customized Software supports organisations across a wide range of industries." },
-    { ...PRODUCTS.crm, title: "MarketingPhelo", packImg: "/assets/img/pack-crm.svg", desc: "See how MarketingPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.financial, title: "AccountingPhelo", packImg: "/assets/img/pack-financial.png", desc: "See how AccountingPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.contract, title: "Customized Software", packImg: "/assets/img/pack-contract.png", desc: "See how Datrix Customized Software supports organisations across a wide range of industries." },
+    { ...PRODUCTS.crm, title: "MarketingPhelo", packImg: "/assets/img/pack-crm.png", desc: "See how MarketingPhelo supports organisations across a wide range of industries." },
   ],
   contract: [
-    { ...PRODUCTS.financial, title: "AccountingPhelo", packImg: "/assets/img/pack-financial.svg", desc: "See how AccountingPhelo supports organisations across a wide range of industries." },
-    { ...PRODUCTS.payroll, title: "HRPhelo", packImg: "/assets/img/pack-payroll.svg", desc: "See how HRPhelo supports organisations across a wide range of industries." },
-    { ...PRODUCTS.crm, title: "MarketingPhelo", packImg: "/assets/img/pack-crm.svg", desc: "See how MarketingPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.financial, title: "AccountingPhelo", packImg: "/assets/img/pack-financial.png", desc: "See how AccountingPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.payroll, title: "HRPhelo", packImg: "/assets/img/pack-payroll.png", desc: "See how HRPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.crm, title: "MarketingPhelo", packImg: "/assets/img/pack-crm.png", desc: "See how MarketingPhelo supports organisations across a wide range of industries." },
   ],
   crm: [
-    { ...PRODUCTS.financial, title: "AccountingPhelo", packImg: "/assets/img/pack-financial.svg", desc: "See how AccountingPhelo supports organisations across a wide range of industries." },
-    { ...PRODUCTS.payroll, title: "HRPhelo", packImg: "/assets/img/pack-payroll.svg", desc: "See how HRPhelo supports organisations across a wide range of industries." },
-    { ...PRODUCTS.contract, title: "Customized Software", packImg: "/assets/img/pack-contract.svg", desc: "See how Datrix Customized Software supports organisations across a wide range of industries." },
+    { ...PRODUCTS.financial, title: "AccountingPhelo", packImg: "/assets/img/pack-financial.png", desc: "See how AccountingPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.payroll, title: "HRPhelo", packImg: "/assets/img/pack-payroll.png", desc: "See how HRPhelo supports organisations across a wide range of industries." },
+    { ...PRODUCTS.contract, title: "Customized Software", packImg: "/assets/img/pack-contract.png", desc: "See how Datrix Customized Software supports organisations across a wide range of industries." },
   ],
 };
 

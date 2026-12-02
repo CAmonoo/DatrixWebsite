@@ -248,7 +248,7 @@ export default function CrmPage({
 
       <section className="contract-lifecycle sectionPadding">
         <div className="container">
-          <div className="row align-items-center">
+          <div className="row align-items-justify">
             <div className="col-md-6 col-sm-12">
               <h2>Why Does Your Business Need CRM?</h2>
               <div>

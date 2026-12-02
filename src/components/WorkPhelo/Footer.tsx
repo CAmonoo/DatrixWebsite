@@ -31,12 +31,8 @@ export function OurProducts({ routeKey, navigate }: { routeKey: string; navigate
                   <div className="position-relative">
                     <h2 className="mainHeading2 colorWhite">{p.title}</h2>
                     <p>{p.desc}</p>
-                    <span
-                      className={`request-btn ${p.className}`}
-                      aria-hidden="true"
-                    >
-                      <span className="fa-arrow-right"></span>
-                    </span>
+                    
+                      
                   </div>
                 </div>
               </a>
@@ -76,8 +72,9 @@ export default function Footer({ navigate }: { navigate: (to: string) => void })
 
           <section className="datrix-footer-location" aria-labelledby="footer-location-title">
             <h2 id="footer-location-title">Locate Us</h2>
-            <p>No 6 ARS Avenue, </p>
-            <p>East-Legon, Ogbojo</p>
+            <p>No. 6 ARS Avenue,</p>
+            <p>East Legon, Ogbojo</p>
+            <p>Digital Address: GD-134-1010</p>
             <p>Accra, Ghana</p>
           </section>
 

@@ -129,7 +129,7 @@ export default function ContractPage({
           <div className="row mb-5">
             <div className="col-sm-12 col-md-12">
               <h2 className="text-center">Why Datrix Customized Software?</h2>
-              <p>
+              <p className="text-justify">
                 Off-the-shelf packages expect your business to bend to their way of working. Datrix Customized Software flips that around. 
                 We design and build solutions around your real workflows, letting your team stick to what it does best while moving faster and making fewer mistakes. 
                 From the opening workshop to the final handover, our analysts and engineers chart your processes, confirm every detail with you and turn them into a secure, scalable application your staff will genuinely enjoy using. 
@@ -217,15 +217,15 @@ export default function ContractPage({
         </div>
       </section>
 
-      <section className="testimonial2 sectionPadding" id="testimonials">
+      {/*<section className="testimonial2 sectionPadding" id="testimonials">
         <div className="container-fluid">
           <div className="row align-items-center justify-content-md-center">
             <div className="col-md-8 col-sm-12 col-xs-12">
-              <ProductTestimonialSlider />
+              
             </div>
           </div>
         </div>
-      </section>
+      </section>*/}
 
       <section className="clients" id="clients">
         <h2 className="text-center">Trusted By</h2>
