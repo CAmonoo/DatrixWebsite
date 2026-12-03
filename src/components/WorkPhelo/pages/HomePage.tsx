@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 //import WorldMap from "./../WorldMap";
 import ParticleField from "./../ParticleField";
 import { ClientsSlider } from "./../TestimonialSliders";
@@ -219,7 +220,16 @@ function ProductFeatureScroller({
     src: string;
     title: string;
   } | null>(null);
+  const [isPreviewClosing, setIsPreviewClosing] = useState(false);
   const imageTriggerRef = useRef<HTMLButtonElement>(null);
+  const closePreview = useCallback(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPreviewImage(null);
+      setIsPreviewClosing(false);
+      return;
+    }
+    setIsPreviewClosing(true);
+  }, []);
 
   useEffect(() => {
     if (!previewImage) return;
@@ -227,7 +237,7 @@ function ProductFeatureScroller({
     onPreviewChange(true);
     const previousOverflow = document.body.style.overflow;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setPreviewImage(null);
+      if (event.key === "Escape") closePreview();
     };
 
     document.body.style.overflow = "hidden";
@@ -239,7 +249,7 @@ function ProductFeatureScroller({
       onPreviewChange(false);
       imageTriggerRef.current?.focus();
     };
-  }, [previewImage, onPreviewChange]);
+  }, [previewImage, onPreviewChange, closePreview]);
 
   const renderImage = (image: string, title: string) => (
     <button
@@ -248,7 +258,10 @@ function ProductFeatureScroller({
       className="home-product-image-trigger"
       aria-label={`Enlarge ${title} image`}
       aria-haspopup="dialog"
-      onClick={() => setPreviewImage({ src: image, title })}
+      onClick={() => {
+        setIsPreviewClosing(false);
+        setPreviewImage({ src: image, title });
+      }}
     >
       <img src={image} alt={title} />
     </button>
@@ -339,28 +352,41 @@ function ProductFeatureScroller({
           </div>
         </div>
       </article>
-      {previewImage && (
-        <div
-          className="home-product-image-preview"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${previewImage.title} image preview`}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setPreviewImage(null);
-          }}
-        >
-          <button
-            type="button"
-            className="home-product-image-preview-close"
-            aria-label="Close image preview"
-            autoFocus
-            onClick={() => setPreviewImage(null)}
+      {previewImage &&
+        createPortal(
+          <div
+            className={`home-product-image-preview${
+              isPreviewClosing ? " home-product-image-preview-closing" : ""
+            }`}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${previewImage.title} image preview`}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) closePreview();
+            }}
+            onAnimationEnd={(event) => {
+              if (
+                event.target === event.currentTarget &&
+                event.animationName === "home-product-preview-out"
+              ) {
+                setPreviewImage(null);
+                setIsPreviewClosing(false);
+              }
+            }}
           >
-            <span aria-hidden="true">&times;</span>
-          </button>
-          <img src={previewImage.src} alt={previewImage.title} />
-        </div>
-      )}
+            <button
+              type="button"
+              className="home-product-image-preview-close"
+              aria-label="Close image preview"
+              autoFocus
+              onClick={closePreview}
+            >
+              <span aria-hidden="true">&times;</span>
+            </button>
+            <img src={previewImage.src} alt={previewImage.title} />
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }
@@ -513,7 +539,7 @@ export default function HomePage({
         <div className="container-fluid">
           <div className="row align-items-center">
             <div className="col">
-              <h3 className="text-center">Our Partners and Clients</h3>
+              {/* <h3 className="text-center">Our Partners and Clients</h3> */}
               <ClientsSlider logos={HOME_CLIENTS} />
             </div>
           </div>
@@ -576,6 +602,7 @@ export default function HomePage({
                       className={`nav-link${activeTab === tab.id ? " active" : ""}`}
                       id={`${tab.id}-tab`}
                       role="tab"
+                      aria-label={tab.label}
                       aria-controls={`${tab.id}-panel`}
                       aria-selected={activeTab === tab.id}
                       href={`#${tab.id}-panel`}
