@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import GlobalScale from "../sections/GlobalScale/GlobalScale";
 //import WorldMap from "./../WorldMap";
 import ParticleField from "./../ParticleField";
 import { ClientsSlider } from "./../TestimonialSliders";
@@ -648,7 +649,13 @@ export default function HomePage({
           </div>
         </div>
       </section>
-
+      {/* GLOBAL SCALE */}
+       <GlobalScale
+         dark={false}
+         title="Global Reach."
+         tagline="Limitless Possibilities.."
+         description="From Ghana to the world, we build technology that moves businesses forward. Datrix combines innovation, expertise and intelligent solutions to help organisations operate smarter, scale faster and compete beyond borders."
+       />
      {/* <section className="home-reach sectionPadding">
         <div className="container">
           <div className="row align-items-center">
